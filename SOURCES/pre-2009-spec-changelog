@@ -1,0 +1,650 @@
+# This file contains the spec file changelogs prior to 2009
+
+* Fri Dec  5 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-8.b14
+- Added hotspot source.
+- Added --with-hotspot-src-zip build option.
+- Set runtests to 1.
+- Updated jtreg log.
+- Added new patch to add GNOME to java.security.
+- Updated icedteasnapshot.
+- Updated openjdkver.
+- Updated openjdkdate.
+- Resolves: rhbz#474431
+- Resolves: rhbz#474503
+- Resolves: rhbz#472862
+
+* Tue Dec  2 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-7.b13
+- Set runtests to 0.
+
+* Tue Dec  2 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-7.b13
+- Updated pkgversion to include release and arch.
+- Set runtests to 1.
+- Updated icedteasnapshot.
+- Resolves: rhbz#468484
+- Resolves: rhbz#472862
+- Resolves: rhbz#472234
+- Resolves: rhbz#472233
+- Resolves: rhbz#472231
+- Resolves: rhbz#472228
+- Resolves: rhbz#472224
+- Resolves: rhbz#472218
+- Resolves: rhbz#472213
+- Resolves: rhbz#472212
+- Resolves: rhbz#472211
+- Resolves: rhbz#472209
+- Resolves: rhbz#472208
+- Resolves: rhbz#472206
+- Resolves: rhbz#472201
+
+* Mon Nov 24 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-6.b13
+- Updated icedteasnapshot.
+- Updated openjdkver to b13.
+- Updated openjdkdate.
+- Resolves: rhbz#471987
+- Resolves: rhbz#465531
+- Resolves: rhbz#470551
+
+* Thu Nov 20 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-6.b12
+- Redirect error from removing gcjwebplugin link.
+- Resolves: rhbz#471568
+
+* Thu Nov 13 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-5.b12
+- Added java-fonts to Provides for base package.
+- Resolves: rhbz#469893
+
+* Wed Nov 12 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-4.b12
+- Fixed pulse audio build requirements.
+- Updated release.
+- Resolves: rhbz#471229
+
+* Fri Nov  7 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-3.b12
+- Updated icedteasnapshot.
+- Resolves: rhbz#453290
+- Resolves: rhbz#469361 
+
+* Wed Nov  5 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-3.b12
+- Re-enabled pulse java. Fix committed upstream to prevent TCK failures.
+- Updated release.
+- Updated icedteasnapshot.
+- Updated icedteaver.
+- Updated visualvm source.
+
+* Thu Oct 30 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-2.b12
+- Fixed post plugin scriptlet to work for install, as well as upgrade.
+
+* Wed Oct 29 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-2.b12
+- Fixed release string.
+
+* Mon Oct 27 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-2b12
+- Updated icedteasnapshot.
+- Fixed post scriptlet to remove gcjwebplugin.so.
+- Updated jvisualvm requirement.
+- Added build option --with-pkgversion=6b12-Fedora-10
+- Resolves: rhbz#428503
+- Resolves: rhbz#251829
+- Resolves: rhbz#415061
+- Resolves: rhbz#452188
+
+* Mon Oct 27 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-1.2.b12
+- Added netbeans requirement for devel package.
+- Fixed removal of gcjwebplugin.so link when installing plugin package.
+- Updated Release.
+- Resolves: rhbz#468635
+
+* Fri Oct 24 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-1.1.b12
+- Removed --enable-pulse-java. Causes some TCK tests to fail.
+
+* Fri Oct 24 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-1.1.b12
+- Updated sources to include latest liveconnect fixes.
+
+* Wed Oct 22 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-1.0.b12
+- Removed option to build with alternate jar.
+
+* Tue Oct 21 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-1.0.b12
+- Updated icedteaver.
+- Updated Release.
+- Changed to use IcedTeaNPPlugin.so instead of gcjwebplugin.so. Includes 
+LiveConnect support.
+- Updated mauvedate.
+- Added xulrunner-devel and xulrunner-devel-unstable as build requirements.
+- Enabled building of pulse-java, not default sound implementation though.
+- Added build requirements for pulse-java.
+- Resolves: rhbz#468043 
+- Resolves: rhbz#375161 
+- Resolves: rhbz#432184 
+- Resolves: rhbz#302071 
+- Resolves: rhbz#457536 
+- Resolves: rhbz#460236 
+- Resolves: rhbz#460084
+- Resolves: rhbz#467794
+
+* Tue Oct 14 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.23.b12
+- Updated icedteasnapshot to nil.
+- Updated release.
+- Added jakarta-commons-logging requirement for visualvm.
+
+* Thu Oct  2 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.22.b12
+- Enabled building of jvisualvm tool.
+
+* Wed Sep 24 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.21.b12
+- Removed all instances of security jars.
+
+* Wed Sep 24 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.21.b12
+- Updated icedteasnapshot.
+- Updated release.
+- Updated openjdkver.
+- Updated openjdkdate.
+
+* Mon Sep 22 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.20.b11
+- Removed update-desktop-database dependency.
+- Resolves: rhbz#463046
+
+* Mon Sep 08 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.20.b11
+- Added rhino requirement.
+- Resolves: rhbz#461336
+
+* Tue Aug 05 2008 Lillian Angel <langel@redhat.com> 1:1.6.0-0.20.b11
+- Updated icedteasnapshot.
+
+* Thu Jul 31 2008 Lillian Angel <langel@redhat.com> 1:1.6.0-0.20.b11
+- Added java-access-bridge idlj patch. Temp workaround for bug similar to:
+http://bugs.sun.com/bugdatabase/view_bug.do?bug_id=6708395. 
+
+* Mon Jul 28 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0-0.20.b11
+- Removed freetype patch.
+
+* Wed Jul 23 2008 Lubomir Rintel <lkundrak@v3.sk> - 1:1.6.0-0.20.b11
+- Specify vendor for javaws desktop entry.
+- Merge EPEL-5 and Fedora devel packages.
+
+* Mon Jul 21 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.19.b11
+- Updated icedteasnapshot.
+
+* Wed Jul 16 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.18.b10
+- Updated icedteasnapshot.
+- Updated openjdkver.
+- Updated openjdkdate.
+- Updated generate-fedora-zip.sh
+
+* Tue Jul 15 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.18.b10
+- Updated accessver to 1.23.
+
+* Tue Jul 15 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.18.b10
+- Added rhino as a BuildRequirement.
+
+* Tue Jul 15 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.18.b10
+- Removed all unneeded patches. Security patches are included in the 
+new icedtea source.
+
+* Tue Jul 15 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.18.b10
+- Fixed fedorazip.
+
+* Tue Jul 15 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.18.b10
+- Updated icedteaver.
+- Updated icedteasnapshot.
+- Updated openjdkdate.
+- Updated openjdkver.
+- Updated release.
+- Resolves: rhbz#452525
+- Resolves: rhbz#369861 
+
+* Thu Jul  9 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.17.b09
+- Added sparc/64 patches.
+
+* Wed Jul  8 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.17.b09
+- Only apply hotspot security patch of jitarches.
+
+* Wed Jul  2 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.17.b09
+- Added OpenJDK security patches.
+
+* Tue Jun  3 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.16.b09
+- Add runtests define.
+- Provide Xvfb instance to jtreg.
+- Run test suites on JIT architectures only.
+- Clean up arch handling.
+
+* Fri May 30 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.15.b09
+- Remove jhat patch.
+
+* Fri May 30 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.15.b09
+- Remove makefile patch.
+- Update generate-fedora-zip.sh.
+
+* Fri May 30 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.15.b09
+- Formatting cleanups.
+
+* Fri May 30 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.15.b09
+- Group all Mauve commands.
+
+* Fri May 30 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.15.b09
+- Formatting cleanups.
+- Add jtreg_output to src subpackage.
+
+* Wed May 28 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.15.b09
+- Updated icedteasnapshot for new release.
+
+* Tue May 27 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.15.b09
+- Require ca-certificates.
+- Symlink to ca-certificates cacerts.
+- Remove cacerts from files list.
+- Resolves: rhbz#444260
+
+* Mon May 26 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.14.b09
+- Added eclipse-ecj build requirement for mauve.
+- Updated icedteasnapshot.
+
+* Fri May 23 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.14.b09
+- Fixed jtreg testing.
+
+* Fri May 23 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.14.b09
+- Updated icedteasnapshot.
+- Updated release.
+- Added jtreg testing.
+
+* Thu May 22 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.13.b09
+- Added new patch java-1.6.0-openjdk-java-access-bridge-tck.patch.
+- Updated release.
+
+* Mon May 05 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.12.b09
+- Updated release.
+- Updated icedteasnapshot.
+- Resolves: rhbz#445182
+- Resolves: rhbz#445183
+
+* Tue Apr 29 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.11.b09
+- Fixed javaws.desktop installation.
+
+* Tue Apr 29 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.11.b09
+- Updated icedteasnapshot.
+- Removed java-1.6.0-openjdk-jconsole.desktop and
+  java-1.6.0-openjdk-policytool.desktop files.
+
+* Tue Apr 29 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.11.b09
+- Updated release.
+- Added archbuild and archinstall definitions for ia64.
+- Resolves: rhbz#433843
+
+* Mon Apr 28 2008 Lubomir Rintel <lkundrak@v3.sk> - 1:1.6.0.0-0.12.b08
+- Merge changes made to build on Red Hat Enterprise Linux 5, to include in EPEL:
+- Require Freetype 2.2.0 instead of 2.3.0.
+- Build against openmotif instead of lesstif when not on Fedora.
+
+* Mon Apr 28 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.10.b09
+- Fixed installation of javaws.desktop and javaws.png.
+
+* Mon Apr 28 2008 Joshua Sumali <jsumali@redhat.com> - 1:1.6.0.0-0.10.b09
+- Added javaws menu entry.
+- Resolves: rhbz#443851
+
+* Mon Apr 28 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.10.b09
+- Updated release.
+- Updated icedteasnapshot.
+- Added jconsole and policy menu entries.
+- Removed all jhat references.
+- Resolves: rhbz#435235
+- Resolves: rhbz#417501
+- Resolves: rhbz#437418
+- Resolves: rhbz#443360
+- Resolves: rhbz#304031
+
+* Thu Apr 18 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.9.b09
+- Updated icedteaver.
+- Updated icedteasnapshot.
+- Updated openjdkver.
+- Updated openjdkdate.
+- Updated release.
+- Resolves: rhbz#442602
+- Resolves: rhbz#442514
+- Resolves: rhbz#441437
+- Resolves: rhbz#375541
+
+* Thu Apr 17 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.9.b08
+- Added javaws to /usr/bin.
+- Resolves: rhbz#437929
+
+* Mon Apr 08 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.8.b08
+- Updated sources.
+- Updated icedteaver.
+
+* Mon Apr 07 2008 Dennis Gilmore <dennis@ausil.us> - 1:1.6.0.0-0.8.b08
+- Enable building for all arches using zero where there is not a native port.
+
+* Mon Mar 31 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.7.b08
+- Updated icedteasnapshot. Includes sources needed to build xmlgraphics-commons.
+- Updated release.
+- Resolves: rhbz#439676
+
+* Fri Mar 28 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.6.b08
+- Updated icedteasnapshot to fix ppc failure.
+
+* Thu Mar 27 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.6.b08
+- Removed iconv of THIRD_PARTY_README.
+
+* Thu Mar 27 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.6.b08
+- Updated icedteasnapshot.
+- Updated openjdkver and openjdkdate.
+- Removed java-1.6.0-openjdk-trademark.patch.
+- Updated generate-fedora-zip.sh.
+- Resolves: rhbz#438421
+
+* Thu Mar 20 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.5.b06
+- Updated icedteasnapshot.
+- Updated java-1.6.0-openjdk-optflags.patch.
+
+* Mon Mar 17 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.5.b06
+- Updated icedteasnapshot.
+- Updated Release.
+- Added new patch: java-1.6.0-openjdk-optflags.patch.
+- Resolves: rhbz#437331
+
+* Mon Mar 17 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.5.b06
+- Added version for freetype-devel requirement.
+- Resolves: rhbz#437782
+
+* Fri Mar 14 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.4.b06
+- Fixed Provides and Obsoletes for all sub-packages. Should have specified
+  java-1.7.0-icedtea < 1.7.0.0-0.999 instead of 1.7.0-0.999.
+- Resolves: rhbz#437492
+
+* Wed Mar 12 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1:1.6.0.0-0.4.b06
+- Add FIXME about versionless SONAMEs.
+
+* Wed Mar 12 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.3.b06
+- Updated release.
+- Updated mauvedate to 2008-03-11.
+- Updated accessmajorver to 1.22.
+- Updated accessminorver to 0.
+
+* Tue Mar 11 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.2.b06
+- Updated snapshot.
+- Changed icedteaopt to use --with-openjdk instead of --with-icedtea.
+
+* Tue Mar 11 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.2.b06
+- Added Provides and Obsoletes for all subpackages. All sub-packages
+  replaces java-1.7.0-icedtea.
+- Updated Release.
+- Changed BuildRequires from java-1.7.0-icedtea to java-1.6.0-openjdk.
+- Added TRADEMARK file to docs.
+
+* Tue Mar 11 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.2.b06
+- Added Provides and Obsoletes. This package replaces java-1.7.0-icedtea.
+
+* Fri Feb 15 2008 Lillian Angel <langel@redhat.com> - 1:1.6.0.0-0.1.b06
+- Adapted for java-1.6.0-openjdk.
+
+* Wed Feb 13 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.25.b24
+- Added libffi requirement for ppc/64.
+
+* Wed Feb 13 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.25.b24
+- Updated icedteaver to 1.6.
+- Updated release.
+
+* Mon Feb 11 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.24.b24
+- Added libjpeg-6b as a requirement.
+- Resolves rhbz#432181
+
+* Mon Jan 28 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.24.b24
+- Kill Xvfb after it completes mauve tests.
+
+* Mon Jan 21 2008 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.24.b24
+- Remove cgibindir macro.
+- Remove icedtearelease.
+- Remove binfmt_misc support.
+- Remove .snapshot from changelog lines wider than 80 columns.
+
+* Tue Jan 08 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.23.b24.snapshot
+- Added xorg-x11-fonts-misc as a build requirement for Mauve.
+- Updated mauve_tests.
+
+* Mon Jan 07 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.23.b24.snapshot
+- Updated Mauve's build requirements.
+- Excluding Mauve tests that try to access the network.
+- Added Xvfb functionality to mauve tests to avoid display-related failures.
+- Resolves rhbz#427614
+
+* Thu Jan 03 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.23.b24.snapshot
+- Added mercurial as a Build Requirement.
+- Fixed archbuild/archinstall if-block.
+
+* Thu Jan 03 2008 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.23.b24.snapshot
+- Removed BuildRequirement firefox-devel.
+- Added BuildRequirement gecko-devel.
+- Resolves rhbz#427350
+
+* Fri Dec 28 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.23.b24.snapshot
+- Updated icedtea source.
+- Resolves rhbz#426142
+
+* Thu Dec 13 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.23.b24.snapshot
+- Updated icedteaver.
+- Updated Release.
+- Updated buildoutputdir.
+- Removed openjdkdate.
+- Updated openjdkver.
+- Updated openjdkzip and fedorazip.
+- Added Requires: jpackage-utils.
+- Removed java-1.7.0-makefile.patch.
+- Updated patch list.
+- Resolves rhbz#411941
+- Resolves rhbz#399221
+- Resolves rhbz#318621
+
+* Thu Dec  6 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.22.b23
+- Clear bootstrap mode on ppc and ppc64.
+
+* Wed Dec  5 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.21.b23
+- Update icedteasnapshot.
+
+* Fri Nov 30 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.21.b23
+- Update icedteasnapshot.
+- Remove ExclusiveArch.
+- Assume i386.
+- Add support for ppc and ppc64.
+- Bootstrap on ppc and ppc64.
+
+* Thu Nov 15 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.20.b23
+- Add giflib-devel build requirement.
+
+* Thu Nov 15 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.20.b23
+- Add libjpeg-devel and libpng-devel build requirements.
+
+* Thu Nov 15 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.20.b23.snapshot
+- Added gcjbootstrap.
+- Updated openjdkver and openjdkdate to new b23 release.
+- Updated Release.
+- Added gcjbootstrap checks in.
+- Resolves: rhbz#333721
+
+* Mon Oct 15 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.19.b21.snapshot
+- Updated release.
+
+* Fri Oct 12 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.18.b21.snapshot
+- Updated release.
+
+* Fri Oct 12 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.17.b21.snapshot
+- Added jhat patch back in.
+
+* Thu Oct 11 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.17.b21.snapshot
+- Update icedtearelease.
+- Update icedteasnapshot.
+- Update openjdkver.
+- Update openjdkdate.
+- Updated genurl.
+- Removed unneeded patches.
+- Removed gcjbootstrap.
+- Removed icedteaopt.
+- Removed all gcj related checks.
+- Resolves: rhbz#317041
+- Resolves: rhbz#314211
+- Resolves: rhbz#314141
+- Resolves: rhbz#301691
+
+* Mon Oct 1 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.16.b19.snapshot
+- Listed mauve_output as a doc file instead of a source.
+- Added mauve_tests to the src files as doc.
+
+* Fri Sep 28 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.16.b19.snapshot
+- Fixed testing. Output is stored in a file and passes/debug info is not shown.
+
+* Thu Sep 27 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.16.b19
+- Apply patch to use system tzdata.
+- Require tzdata-java.
+- Fix mauve shell fragment.
+
+* Thu Sep 27 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.15.b19.snapshot
+- Removed jtreg setup line.
+
+* Wed Sep 26 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.15.b19.snapshot
+- Removed jtreg.  Does not adhere to Fedora guidelines.
+
+* Tue Sep 25 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.15.b19.snapshot
+- Fixed running of Xvfb so it does not terminate after a successful
+  test.
+- Fixed mauve and jtreg test runs to not break the build when an error
+  is thrown
+
+* Mon Sep 24 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.15.b19.snapshot
+- Added JTreg zip as source.
+- Run JTreg tests after build for smoke testing.
+- Added Xvfb as build requirement.
+
+* Wed Sep 12 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.15.b19.snapshot
+- Added Mauve tarball as source.
+- Added mauve_tests as source.
+- Run Mauve after build for regression testing.
+
+* Thu Sep  7 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.15.b18
+- Do not require openssl for build.
+- Require openssl.
+- Set gcjbootstrap to 0.
+- Remove generate-cacerts.pl.
+- Update icedtearelease.
+- Update icedteasnapshot.
+- Update openjdkver.
+- Update openjdkdate.
+
+* Wed Sep  5 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.15.b18
+- Rename javadoc master alternative javadocdir.
+- Resolves: rhbz#269901
+
+* Wed Sep  5 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.15.b18
+- Remove epoch in plugin provides.
+- Bump release number.
+- Resolves: rhbz#274001
+
+* Mon Aug 27 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.14.b18
+- Include idlj man page in files list.
+
+* Mon Aug 27 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.14.b18
+- Add documentation for plugin and src subpackages.
+- Fix plugin alternative on x86_64.
+- Add java-1.7.0-icedtea-win32.patch.
+- Rename modzip.sh generate-fedora-zip.sh.
+- Keep patches in main directory.
+- Namespace patches.
+- Add java-1.7.0-icedtea-win32.patch, README.plugin and README.src.
+- Bump release number.
+
+* Mon Aug 27 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.13.b18.snapshot
+- Added line to run modzip.sh to remove specific files from the openjdk zip.
+- Defined new openjdk zip created by modzip.sh as newopenjdkzip.
+- Added line to patch the IcedTea Makefile. No need to download openjdk zip.
+- Updated genurl.
+- Updated icedteasnapshot.
+
+* Fri Aug 24 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.13.b18
+- Remove RMI CGI script and subpackage.
+- Fix Java Access Bridge for GNOME URL.
+
+* Thu Aug 23 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.12.b18
+- Fully qualify Java Access Bridge for GNOME and generate-cacerts
+  source paths.
+- Fix plugin post alternatives invocation.
+- Include IcedTea documentation.
+- Update icedteasnapshot.
+
+* Tue Aug 21 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.11.b18
+- Revert change to configure macro.
+
+* Mon Aug 20 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.11.b18
+- Fix rpmlint errors.
+
+* Mon Aug 20 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.11.b18
+- Add missing development alternatives.
+- Bump accessver to 1.19.2.
+- Bump icedteaver.
+- Set icedteasnapshot.
+- Define icedtearelease.
+- Bump openjdkver.
+- Bump openjdkdate.
+- Bump release number.
+- Add plugin build requirements and subpackage.
+
+* Tue Jul 31 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.10.b16.1.2
+- Bump icedteaver.
+- Updated icedteasnapshot.
+- Updated release to include icedteaver.
+
+* Wed Jul 25 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.9.b16
+- Updated icedteasnapshot.
+- Bump openjdkver.
+- Bump openjdkdate.
+- Bump release number.
+
+* Wed Jul 18 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.8.b15
+- Only build rmi subpackage on non-x86_64 architectures.
+
+* Wed Jul 18 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.8.b15
+- Bump icedteaver.
+- Update icedteasnapshot.
+
+* Fri Jul 13 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.8.b15
+- Add rmi subpackage.
+- Remove name-version javadoc directory.
+
+* Fri Jul 13 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.8.b15
+- Set man extension to .gz in base and devel post sections.
+
+* Thu Jul 12 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.7.b15
+- Clear icedteasnapshot.
+- Bump release number.
+
+* Wed Jul 11 2007 Lillian Angel <langel@redhat.com> - 1.7.0.0-0.6.b15
+- Updated icedteasnapshot.
+- Bump openjdkver.
+- Bump openjdkdate.
+- Bump release number.
+
+* Thu Jul  5 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.5.b14
+- Define icedteasnapshot.
+
+* Wed Jul  4 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.4.b14
+- Prevent jar repacking.
+
+* Wed Jul  4 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.4.b14
+- Include generate-cacerts.pl.
+- Generate and install cacerts file.
+
+* Tue Jul  3 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.4.b14
+- Add javadoc subpackage.
+- Add Java Access Bridge for GNOME.
+- Add support for executable JAR files.
+- Bump alternatives priority to 17000.
+
+* Thu Jun 28 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.4.b14
+- Add support for executable jar files.
+- Bump icedteaver.
+- Bump openjdkver.
+- Bump openjdkdate.
+- Bump release number.
+
+* Tue Jun 19 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.3.b13
+- Import IcedTea 1.1.
+- Bump icedteaver.
+- Bump openjdkver.
+- Bump openjdkdate.
+- Bump release number.
+- Use --with-openjdk-src-zip.
+
+* Tue Jun 12 2007 Thomas Fitzsimmons <fitzsim@redhat.com> - 1.7.0.0-0.2.b12
+- Initial build.

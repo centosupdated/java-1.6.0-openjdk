@@ -1,9 +1,9 @@
 --- openjdk/jdk/src/share/lib/security/java.security-linux
 +++ openjdk/jdk/src/share/lib/security/java.security-linux
 @@ -154,7 +154,9 @@
-                com.sun.org.apache.xml.internal.utils.,\
                 com.sun.org.apache.xml.internal.security.,\
                 com.sun.org.glassfish.,\
+                com.sun.naming.internal.,\
 -               org.jcp.xml.dsig.internal.
 +               org.jcp.xml.dsig.internal.,\
 +               org.GNOME.Accessibility.,\
@@ -11,10 +11,10 @@
  
  #
  # List of comma-separated packages that start with or equal this string
-@@ -189,7 +191,9 @@
-                    com.sun.org.apache.xml.internal.utils.,\
+@@ -193,7 +195,9 @@
                     com.sun.org.apache.xml.internal.security.,\
                     com.sun.org.glassfish.,\
+                    com.sun.naming.internal.,\
 -                   org.jcp.xml.dsig.internal.
 +                   org.jcp.xml.dsig.internal.,\
 +                   org.GNOME.Accessibility.,\
@@ -22,3 +22,4 @@
  
  #
  # Determines whether this properties file can be appended to
+

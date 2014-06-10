@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.1
+%define icedteaver 1.13.3
 %define icedteasnapshot %{nil}
-%define openjdkver b30
-%define openjdkdate 21_jan_2014
+%define openjdkver b31
+%define openjdkdate 15_apr_2014
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -195,9 +195,7 @@ Patch3:	  java-1.6.0-openjdk-java-access-bridge-security.patch
 Patch4:   java-1.6.0-openjdk-accessible-toolkit.patch
 Patch5:   java-1.6.0-openjdk-debugdocs.patch
 Patch6:   %{name}-debuginfo.patch
-Patch7:   1.13_fixes.patch
 Patch104: type_hsx23_patch4.patch
-Patch9:   1051245.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -351,7 +349,6 @@ The OpenJDK API documentation.
 %setup -q -n icedtea6-%{icedteaver}
 %setup -q -n icedtea6-%{icedteaver} -T -D -a 2
 %patch0
-%patch7
 
 cp %{SOURCE4} .
 
@@ -375,8 +372,6 @@ export CFLAGS="$CFLAGS -mieee"
   --with-rhino --with-parallel-jobs=$NUM_PROC --disable-lcms2  --disable-system-lcms
 
 make patch
-
-patch -l -p0 < %{PATCH9}
 
 patch -l -p0 < %{PATCH3}
 patch -l -p0 < %{PATCH4}
@@ -875,6 +870,13 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Tue May 20 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-6.1.13.3
+- updated to icedtea 1.13.3
+- updated to openjdk-6-src-b31-15_apr_2014
+- renmoved upstreamed patch7, 1.13_fixes.patch
+- renmoved upstreamed patch9, 1051245.patch
+- Resolves: rhbz#1099563
+
 * Thu Mar 13 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-7.1.13.1
 - added and applied patch9 1051245.patch
 - Resolves: rhbz#1070816

@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.3
+%define icedteaver 1.13.4
 %define icedteasnapshot %{nil}
-%define openjdkver b31
-%define openjdkdate 15_apr_2014
+%define openjdkver b32
+%define openjdkdate 15_jul_2014
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -72,12 +72,16 @@
 %endif
 
 %if %{debug}
-%define debugbuild icedtea-debug
+%define debugbuild icedtea-debug-against-icedtea
 %else
 %define debugbuild %{nil}
 %endif
 
+%if %{debug}
+%define buildoutputdir openjdk.build-debug
+%else
 %define buildoutputdir openjdk.build
+%endif
 
 %if %{gcjbootstrap}
 
@@ -196,6 +200,9 @@ Patch4:   java-1.6.0-openjdk-accessible-toolkit.patch
 Patch5:   java-1.6.0-openjdk-debugdocs.patch
 Patch6:   %{name}-debuginfo.patch
 Patch104: type_hsx23_patch4.patch
+#tmp patch to speedup backport
+Patch9:   rh1115580-unsyncHashMap.patch
+
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -382,11 +389,13 @@ patch -l -p0 < %{PATCH6}
 %endif
 
 patch -l -p1 < %{PATCH104}
+patch -l -p0 < %{PATCH9}
+
 
 %if %{gcjbootstrap}
 make stamps/patch-ecj.stamp
 %endif
-make %{debugbuild}
+make %{debugbuild} INSTALL_LOCATION="%{_jvmdir}/%{sdkdir}"
 
 %ifarch %{jit_arches}
 chmod 644 $(pwd)/%{buildoutputdir}/j2sdk-image/lib/sa-jdi.jar
@@ -870,6 +879,12 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Mon Jul 14 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-6.1.13.4
+- moved to  icedteaver 1.13.4
+- moved to openjdkver b32 and openjdkdate 15_jul_2014
+- added upstreamed patch patch9 rh1115580-unsyncHashMap.patch
+- Resolves: rhbz#1115869
+
 * Tue May 20 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-6.1.13.3
 - updated to icedtea 1.13.3
 - updated to openjdk-6-src-b31-15_apr_2014

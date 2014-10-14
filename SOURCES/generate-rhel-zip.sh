@@ -2,7 +2,7 @@
 
 # Untar openjdk source tarball.
 mkdir openjdk
-tar xzf $1 -C openjdk
+tar xJf $1 -C openjdk
 
 # PRx denotes bug x in the IcedTea bug database (http://icedtea.classpath.org/bugzilla/show_bug.cgi?id=x)
 # Sx denotes bug x in the Sun bug database (http://bugs.sun.com/bugdatabase/view_bug.do?bug_id=x)
@@ -81,7 +81,7 @@ rm -rf \
 
 # Create new tarball with new name.
 pushd openjdk > /dev/null
-  tar czf ../$(basename $1 .tar.gz)-rhel.tar.gz *
+  tar cJf ../$(basename $1 .tar.xz)-rhel.tar.xz *
 popd > /dev/null
 
 # Remove old unzipped openjdk dir.

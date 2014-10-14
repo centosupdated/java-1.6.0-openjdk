@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.4
+%define icedteaver 1.13.5
 %define icedteasnapshot %{nil}
-%define openjdkver b32
-%define openjdkdate 15_jul_2014
+%define openjdkver b33
+%define openjdkdate 14_oct_2014
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -22,7 +22,7 @@
 %define accessurl http://ftp.gnome.org/pub/GNOME/sources/java-access-bridge/
 
 %define openjdkurl https://java.net/downloads/openjdk6/
-%define rhelzip  openjdk-6-src-%{openjdkver}-%{openjdkdate}-rhel.tar.gz
+%define rhelzip  openjdk-6-src-%{openjdkver}-%{openjdkdate}-rhel.tar.xz
 
 %define multilib_arches ppc64 sparc64 x86_64
 
@@ -122,7 +122,7 @@
 %define origin          openjdk
 %define priority        16000
 %define javaver         1.6.0
-%define buildver        0
+%define buildver        33
 
 # Standard JPackage directories and symbolic links.
 # Make 64-bit JDKs just another alternative on 64-bit architectures.
@@ -162,7 +162,7 @@
 
 Name:    java-%{javaver}-%{origin}
 Version: %{javaver}.%{buildver}
-Release: 6.%{icedteaver}%{?dist}
+Release: %{icedteaver}.0%{?dist}
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons,
 # and this change was brought into RHEL-4.  java-1.5.0-ibm packages
 # also included the epoch in their virtual provides.  This created a
@@ -178,7 +178,7 @@ Group:   Development/Languages
 
 License:  ASL 1.1, ASL 2.0, GPL+, GPLv2, GPLv2 with exceptions, LGPL+, LGPLv2, MPLv1.0, MPLv1.1, Public Domain, W3C
 URL:      http://icedtea.classpath.org/
-Source0:  %{icedteaurl}download/source/icedtea6-%{icedteaver}%{icedteasnapshot}.tar.gz
+Source0:  %{icedteaurl}download/source/icedtea6-%{icedteaver}%{icedteasnapshot}.tar.xz
 # To generate, download OpenJDK tarball from %{openjdkurl},
 # and run %{SOURCE3} on the tarball.
 Source1:  %{rhelzip}
@@ -200,9 +200,6 @@ Patch4:   java-1.6.0-openjdk-accessible-toolkit.patch
 Patch5:   java-1.6.0-openjdk-debugdocs.patch
 Patch6:   %{name}-debuginfo.patch
 Patch104: type_hsx23_patch4.patch
-#tmp patch to speedup backport
-Patch9:   rh1115580-unsyncHashMap.patch
-
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -213,6 +210,7 @@ BuildRequires: alsa-lib-devel
 BuildRequires: cups-devel
 BuildRequires: desktop-file-utils
 BuildRequires: giflib-devel
+BuildRequires: libcap-devel
 BuildRequires: libX11-devel
 BuildRequires: libXi-devel
 BuildRequires: libXp-devel
@@ -353,8 +351,8 @@ Provides: java6-%{javaver}-javadoc = %{epoch}:%{version}-%{release}
 The OpenJDK API documentation.
 
 %prep
-%setup -q -n icedtea6-%{icedteaver}
-%setup -q -n icedtea6-%{icedteaver} -T -D -a 2
+%setup -q -n icedtea6-%{icedteaver}%{icedteasnapshot}
+%setup -q -n icedtea6-%{icedteaver}%{icedteasnapshot} -T -D -a 2
 %patch0
 
 cp %{SOURCE4} .
@@ -376,7 +374,7 @@ export CFLAGS="$CFLAGS -mieee"
 ./configure %{icedteaopt} --with-openjdk-src-zip=%{SOURCE1} \
   --with-pkgversion=rhel-%{release}-%{_arch} --enable-pulse-java \
   --with-abs-install-dir=%{_jvmdir}/%{sdkdir} \
-  --with-rhino --with-parallel-jobs=$NUM_PROC --disable-lcms2  --disable-system-lcms
+  --with-rhino --with-parallel-jobs=$NUM_PROC --disable-lcms2
 
 make patch
 
@@ -389,7 +387,6 @@ patch -l -p0 < %{PATCH6}
 %endif
 
 patch -l -p1 < %{PATCH104}
-patch -l -p0 < %{PATCH9}
 
 
 %if %{gcjbootstrap}
@@ -879,6 +876,16 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Thu Oct 09 2014 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.33-1.13.5.0
+- Update to IcedTea 1.13.5
+- Remove upstreamed patches.
+- Regenerate add-final-location-rpaths patch against new release.
+- Change versioning to match java-1.7.0-openjdk so revisions work.
+- Use xz for tarballs to reduce file size.
+- No need to explicitly disable system LCMS any more (bug fixed upstream).
+- Add icedteasnapshot to setup lines so they work with pre-release tarballs.
+- Resolves: rhbz#1148901
+
 * Mon Jul 14 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-6.1.13.4
 - moved to  icedteaver 1.13.4
 - moved to openjdkver b32 and openjdkdate 15_jul_2014

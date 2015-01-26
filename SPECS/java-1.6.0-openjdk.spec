@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.5
+%define icedteaver 1.13.6
 %define icedteasnapshot %{nil}
-%define openjdkver b33
-%define openjdkdate 14_oct_2014
+%define openjdkver 34
+%define openjdkdate 20_jan_2015
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -22,7 +22,7 @@
 %define accessurl http://ftp.gnome.org/pub/GNOME/sources/java-access-bridge/
 
 %define openjdkurl https://java.net/downloads/openjdk6/
-%define rhelzip  openjdk-6-src-%{openjdkver}-%{openjdkdate}-rhel.tar.xz
+%define rhelzip  openjdk-6-src-b%{openjdkver}-%{openjdkdate}-rhel.tar.xz
 
 %define multilib_arches ppc64 sparc64 x86_64
 
@@ -122,7 +122,7 @@
 %define origin          openjdk
 %define priority        16000
 %define javaver         1.6.0
-%define buildver        33
+%define buildver        %{openjdkver}
 
 # Standard JPackage directories and symbolic links.
 # Make 64-bit JDKs just another alternative on 64-bit architectures.
@@ -162,7 +162,7 @@
 
 Name:    java-%{javaver}-%{origin}
 Version: %{javaver}.%{buildver}
-Release: %{icedteaver}.0%{?dist}
+Release: %{icedteaver}.1%{?dist}
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons,
 # and this change was brought into RHEL-4.  java-1.5.0-ibm packages
 # also included the epoch in their virtual provides.  This created a
@@ -199,7 +199,9 @@ Patch3:	  java-1.6.0-openjdk-java-access-bridge-security.patch
 Patch4:   java-1.6.0-openjdk-accessible-toolkit.patch
 Patch5:   java-1.6.0-openjdk-debugdocs.patch
 Patch6:   %{name}-debuginfo.patch
-Patch104: type_hsx23_patch4.patch
+# This turns off the application of PR2125 by fsg.sh as
+# we do it ourselves ahead of time via generate-rhel-zip.sh
+Patch7:  no_pr2125.patch
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -354,6 +356,7 @@ The OpenJDK API documentation.
 %setup -q -n icedtea6-%{icedteaver}%{icedteasnapshot}
 %setup -q -n icedtea6-%{icedteaver}%{icedteasnapshot} -T -D -a 2
 %patch0
+%patch7 -p1
 
 cp %{SOURCE4} .
 
@@ -385,9 +388,6 @@ patch -l -p0 < %{PATCH4}
 patch -l -p0 < %{PATCH5}
 patch -l -p0 < %{PATCH6}
 %endif
-
-patch -l -p1 < %{PATCH104}
-
 
 %if %{gcjbootstrap}
 make stamps/patch-ecj.stamp
@@ -791,6 +791,8 @@ exit 0
 %{jvmjardir}
 %dir %{_jvmdir}/%{jredir}/lib/security
 %{_jvmdir}/%{jredir}/lib/security/cacerts
+%config(noreplace) %{_jvmdir}/%{jredir}/lib/security/US_export_policy.jar
+%config(noreplace) %{_jvmdir}/%{jredir}/lib/security/local_policy.jar
 %config(noreplace) %{_jvmdir}/%{jredir}/lib/security/java.policy
 %config(noreplace) %{_jvmdir}/%{jredir}/lib/security/java.security
 %config(noreplace) %{_jvmdir}/%{jredir}/lib/security/java.security.old
@@ -876,6 +878,26 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Thu Jan 22 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.34-1.13.6.0.1
+- Update to latest 1.13.6 release candidate tarball
+- Fixes a number of issues found with b34:
+- * OJ51, PR2187: Sync patch for 4873188 with 7 version
+- * OJ52, PR2185: Application of 6786276 introduces compatibility issue
+- * OJ53, PR2181: strict-aliasing warnings issued on PPC32
+- * OJ54, PR2182: 6911104 reintroduces test fragment removed in existing 6964018 backport
+- * S6730740, PR2186: Fix for 6729881 has apparently broken several 64 bit tests: "Bad address"
+- * S7031830, PR2183: bad_record_mac failure on TLSv1.2 enabled connection with SSLEngine
+- Resolves: rhbz#1180292
+
+* Tue Jan 20 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.34-1.13.6.0
+- Update to IcedTea 1.13.6
+- Remove upstream patch type_hsx23_patch4.patch.
+- Apply pr2125.patch in generate_rhel_zip.sh to remove unwanted elliptic curves.
+- Add no_pr2125.patch to avoid repeating the procedure during the IcedTea build.
+- Avoid duplicating the OpenJDK build version by making more use of %%{openjdkver}.
+- Add US_export_policy.jar and local_policy.jar to packages.
+- Resolves: rhbz#1180292
+
 * Thu Oct 09 2014 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.33-1.13.5.0
 - Update to IcedTea 1.13.5
 - Remove upstreamed patches.

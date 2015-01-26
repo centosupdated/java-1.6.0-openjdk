@@ -1,0 +1,9 @@
+diff -r f0c900038574 fsg.sh.in
+--- a/fsg.sh.in	Tue Jan 20 06:46:55 2015 +0000
++++ b/fsg.sh.in	Tue Jan 20 07:12:11 2015 +0000
+@@ -90,5 +90,3 @@
+     openjdk/jdk/src/solaris/doc/sun/man/man1/javaws.1 \
+     openjdk/jdk/src/solaris/doc/sun/man/man1/ja/javaws.1
+ 
+-echo "Syncing EC list with NSS"
+-patch -Np0 < @abs_top_srcdir@/patches/pr2125.patch

@@ -78,6 +78,9 @@ rm -f \
 rm -rf \
   openjdk/jdk/src/share/demo/java2d/J2DBench
 
+# Requires IcedTea patch PR2125 (not included)
+echo "Syncing EC list with NSS"
+patch -Np0 < pr2125.patch
 
 # Create new tarball with new name.
 pushd openjdk > /dev/null

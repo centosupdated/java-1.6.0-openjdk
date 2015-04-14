@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.6
+%define icedteaver 1.13.7
 %define icedteasnapshot %{nil}
-%define openjdkver 34
-%define openjdkdate 20_jan_2015
+%define openjdkver 35
+%define openjdkdate 14_apr_2015
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -202,6 +202,9 @@ Patch6:   %{name}-debuginfo.patch
 # This turns off the application of PR2125 by fsg.sh as
 # we do it ourselves ahead of time via generate-rhel-zip.sh
 Patch7:  no_pr2125.patch
+# This is a RHEL-specific patch to embed RHEL-specific paths
+Patch10:  add-final-location-rpaths.patch
+
 
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
@@ -357,6 +360,7 @@ The OpenJDK API documentation.
 %setup -q -n icedtea6-%{icedteaver}%{icedteasnapshot} -T -D -a 2
 %patch0
 %patch7 -p1
+%patch10 -p1
 
 cp %{SOURCE4} .
 
@@ -379,7 +383,7 @@ export CFLAGS="$CFLAGS -mieee"
   --with-abs-install-dir=%{_jvmdir}/%{sdkdir} \
   --with-rhino --with-parallel-jobs=$NUM_PROC --disable-lcms2
 
-make patch
+make DISTRIBUTION_PATCHES=patches/add-final-location-rpaths.patch patch
 
 patch -l -p0 < %{PATCH3}
 patch -l -p0 < %{PATCH4}
@@ -878,7 +882,16 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
-* Thu Jan 22 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.34-1.13.6.0.1
+* Fri Apr 10 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.35-1.13.7.1
+- Repackaged source files
+- Resolves: rhbz#1209067
+
+* Thu Apr 09 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.35-1.13.7.0
+- Update to IcedTea 1.13.7
+- Regenerate add-final-location-rpaths patch so as to be less disruptive.
+- Resolves: rhbz#1209067
+
+* Thu Jan 22 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.34-1.13.6.1
 - Update to latest 1.13.6 release candidate tarball
 - Fixes a number of issues found with b34:
 - * OJ51, PR2187: Sync patch for 4873188 with 7 version
@@ -887,16 +900,18 @@ exit 0
 - * OJ54, PR2182: 6911104 reintroduces test fragment removed in existing 6964018 backport
 - * S6730740, PR2186: Fix for 6729881 has apparently broken several 64 bit tests: "Bad address"
 - * S7031830, PR2183: bad_record_mac failure on TLSv1.2 enabled connection with SSLEngine
-- Resolves: rhbz#1180292
+- Regenerate add-final-location-rpaths patch against new release.
+- Resolves: rhbz#1180293
 
 * Tue Jan 20 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.34-1.13.6.0
 - Update to IcedTea 1.13.6
 - Remove upstream patch type_hsx23_patch4.patch.
+- Regenerate add-final-location-rpaths patch against new release.
 - Apply pr2125.patch in generate_rhel_zip.sh to remove unwanted elliptic curves.
 - Add no_pr2125.patch to avoid repeating the procedure during the IcedTea build.
 - Avoid duplicating the OpenJDK build version by making more use of %%{openjdkver}.
 - Add US_export_policy.jar and local_policy.jar to packages.
-- Resolves: rhbz#1180292
+- Resolves: rhbz#1180293
 
 * Thu Oct 09 2014 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.33-1.13.5.0
 - Update to IcedTea 1.13.5
@@ -906,13 +921,17 @@ exit 0
 - Use xz for tarballs to reduce file size.
 - No need to explicitly disable system LCMS any more (bug fixed upstream).
 - Add icedteasnapshot to setup lines so they work with pre-release tarballs.
-- Resolves: rhbz#1148901
+- Resolves: rhbz#1148902
 
 * Mon Jul 14 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-6.1.13.4
 - moved to  icedteaver 1.13.4
 - moved to openjdkver b32 and openjdkdate 15_jul_2014
 - added upstreamed patch patch9 rh1115580-unsyncHashMap.patch
-- Resolves: rhbz#1115869
+- Resolves: rhbz#1115870
+- forwardported from rhel 6.6, patch10, add-final-location-rpaths.patch (rh1059925)
+ - Work when capabilities are set on the binary
+ - Include hardcoded install path as well as $ORIGIN in RPATH
+ - Don't Expect LD_LIBRARY_PATH to be set in the launcher
 
 * Tue May 20 2014 Jiri Vanek <jvanek@redhat.com> - 1:1.6.0.1-6.1.13.3
 - updated to icedtea 1.13.3

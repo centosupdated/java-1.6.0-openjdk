@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.7
+%define icedteaver 1.13.8
 %define icedteasnapshot %{nil}
-%define openjdkver 35
-%define openjdkdate 14_apr_2015
+%define openjdkver 36
+%define openjdkdate 22_jul_2015
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -882,6 +882,15 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Tue Jul 28 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.36-1.13.8.1
+- Update tarball to fix TCK regression (PR2565)
+- Resolves: rhbz#1235153
+
+* Wed Jul 22 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.36-1.13.8.0
+- Update to IcedTea 1.13.8
+- Update no_pr2125.patch to work against new version.
+- Resolves: rhbz#1235153
+
 * Fri Apr 10 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.35-1.13.7.1
 - Repackaged source files
 - Resolves: rhbz#1209067

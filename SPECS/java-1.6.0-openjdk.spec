@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.8
+%define icedteaver 1.13.9
 %define icedteasnapshot %{nil}
-%define openjdkver 36
-%define openjdkdate 22_jul_2015
+%define openjdkver 37
+%define openjdkdate 11_nov_2015
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -162,7 +162,7 @@
 
 Name:    java-%{javaver}-%{origin}
 Version: %{javaver}.%{buildver}
-Release: %{icedteaver}.1%{?dist}
+Release: %{icedteaver}.4%{?dist}
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons,
 # and this change was brought into RHEL-4.  java-1.5.0-ibm packages
 # also included the epoch in their virtual provides.  This created a
@@ -882,6 +882,26 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
+* Wed Nov 11 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.4
+- Update with new IcedTea & b37 tarballs, including fix for appletviewer regression.
+- Resolves: rhbz#1271929
+
+* Tue Nov 10 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.3
+- Update with new IcedTea & b37 tarballs, including more Kerberos fixes for TCK regression.
+- Resolves: rhbz#1271929
+
+* Wed Nov 04 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.2
+- Update with new IcedTea & b37 tarballs, including Kerberos fixes for TCK regression.
+- Resolves: rhbz#1271929
+
+* Mon Nov 02 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.1
+- Update with newer tarball, including 6763122 fix for TCK regression.
+- Resolves: rhbz#1271929
+
+* Tue Oct 27 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.0
+- Update to IcedTea 1.13.9
+- Resolves: rhbz#1271929
+
 * Tue Jul 28 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.36-1.13.8.1
 - Update tarball to fix TCK regression (PR2565)
 - Resolves: rhbz#1235153

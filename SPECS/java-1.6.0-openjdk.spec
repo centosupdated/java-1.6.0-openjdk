@@ -7,10 +7,10 @@
 %define debug 0
 
 
-%define icedteaver 1.13.9
+%define icedteaver 1.13.10
 %define icedteasnapshot %{nil}
-%define openjdkver 37
-%define openjdkdate 11_nov_2015
+%define openjdkver 38
+%define openjdkdate 20_jan_2016
 
 %define genurl http://cvs.fedoraproject.org/viewcvs/devel/java-1.6.0-openjdk/
 
@@ -162,7 +162,7 @@
 
 Name:    java-%{javaver}-%{origin}
 Version: %{javaver}.%{buildver}
-Release: %{icedteaver}.4%{?dist}
+Release: %{icedteaver}.0%{?dist}
 # java-1.5.0-ibm from jpackage.org set Epoch to 1 for unknown reasons,
 # and this change was brought into RHEL-4.  java-1.5.0-ibm packages
 # also included the epoch in their virtual provides.  This created a
@@ -293,6 +293,9 @@ Provides: jce6 = %{epoch}:%{version}
 Provides: jdbc6-stdext = 3.0
 Provides: java6-sasl = %{epoch}:%{version}
 Provides: java6-fonts = %{epoch}:%{version}
+
+# No means to bootstrap these architectures
+ExcludeArch: aarch64 ppc64le
 
 %description
 The OpenJDK runtime environment.
@@ -882,43 +885,49 @@ exit 0
 %doc %{_javadocdir}/%{name}
 
 %changelog
-* Wed Nov 11 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.4
+* Thu Jan 21 2016 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.38-1.13.10.0
+- Update to IcedTea 1.13.10 & OpenJDK 6 b38.
+- Resolves: rhbz#1295775
+
+* Wed Nov 11 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.5
 - Update with new IcedTea & b37 tarballs, including fix for appletviewer regression.
-- Resolves: rhbz#1271929
+- Resolves: rhbz#1271931
 
-* Tue Nov 10 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.3
+* Tue Nov 10 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.4
 - Update with new IcedTea & b37 tarballs, including more Kerberos fixes for TCK regression.
-- Resolves: rhbz#1271929
+- Resolves: rhbz#1271931
 
-* Wed Nov 04 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.2
+* Wed Nov 04 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.3
 - Update with new IcedTea & b37 tarballs, including Kerberos fixes for TCK regression.
-- Resolves: rhbz#1271929
+- Resolves: rhbz#1271931
 
-* Mon Nov 02 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.1
+* Mon Nov 02 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.2
 - Update with newer tarball, including 6763122 fix for TCK regression.
-- Resolves: rhbz#1271929
+- Use release + 1 to avoid having a lower version than the 6.7 version.
+- Resolves: rhbz#1271931
 
 * Tue Oct 27 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.37-1.13.9.0
 - Update to IcedTea 1.13.9
-- Resolves: rhbz#1271929
+- Resolves: rhbz#1271931
 
 * Tue Jul 28 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.36-1.13.8.1
 - Update tarball to fix TCK regression (PR2565)
-- Resolves: rhbz#1235153
+- Resolves: rhbz#1235154
 
 * Wed Jul 22 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.36-1.13.8.0
 - Update to IcedTea 1.13.8
 - Update no_pr2125.patch to work against new version.
-- Resolves: rhbz#1235153
+- Resolves: rhbz#1235154
 
 * Fri Apr 10 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.35-1.13.7.1
 - Repackaged source files
-- Resolves: rhbz#1209067
+- Resolves: rhbz#1209068
 
 * Thu Apr 09 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.35-1.13.7.0
 - Update to IcedTea 1.13.7
 - Regenerate add-final-location-rpaths patch so as to be less disruptive.
-- Resolves: rhbz#1209067
+- Add ExcludeArch directive for RH1209326
+- Resolves: rhbz#1209068
 
 * Thu Jan 22 2015 Andrew Hughes <gnu.andrew@redhat.com> - 1:1.6.0.34-1.13.6.1
 - Update to latest 1.13.6 release candidate tarball
